@@ -1,0 +1,225 @@
+{
+  "app_name": "Habitoo",
+  "personality": "4 Tactile / Playful LIGHT",
+  "personality_one_liner": "A bright, cheeky, Duolingo-style tracker where every completed habit feels like a joyful mini-celebration.",
+  "color": {
+    "surface": "#FFF7EF",
+    "onSurface": "#2D2A26",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#2D2A26",
+    "surfaceTertiary": "#FFEADA",
+    "onSurfaceTertiary": "#A55220",
+    "surfaceInverse": "#2D2A26",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#FF8833",
+    "brandPrimary": "#FF6C11",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#FFB822",
+    "onBrandSecondary": "#2D2A26",
+    "brandTertiary": "#FFE1B3",
+    "onBrandTertiary": "#994700",
+    "success": "#2ECA7F",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FFB822",
+    "onWarning": "#2D2A26",
+    "error": "#FF5555",
+    "onError": "#FFFFFF",
+    "info": "#3BC9B6",
+    "onInfo": "#FFFFFF",
+    "border": "#EEDDCD",
+    "borderStrong": "#FFC099",
+    "divider": "#F2E5D9"
+  },
+  "typography": {
+    "displayFontFamily": "Fredoka",
+    "textFontFamily": "Nunito",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous touchable padding. Elements feel like chunky physical cards, spaced comfortably so the UI doesn't look cluttered.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "2",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use for bottom tab bar so content scrolls behind playfully.",
+      "Use for sticky 'Save' or 'Join' bottom container actions.",
+      "Frosted overlays over celebratory full-screen stickers/confetti."
+    ],
+    "dont's": [
+      "No glass on habit cards (they must remain solid, tactile, and chunky).",
+      "No glass on the alarm challenge screen - keep it flat and high-contrast."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Onboarding",
+      "purpose": "Introduce 'Habitoo' (the mascot), get nickname, and set up 1 starter habit.",
+      "states": {
+        "loading": "Centered bouncing mascot head.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Full-bleed interactive cards. Top half: 3D playful sticker/mascot image (gradient-to-dark scrim if text overlays). Bottom half: Large, chunky typography for prompts, massive pill-shaped primary CTA pegged to bottom. Haptic feedback on every next step."
+    },
+    {
+      "name": "Home (Today's Tasks)",
+      "purpose": "Primary dashboard to view and check off today's habits.",
+      "states": {
+        "loading": "Bouncing skeleton cards.",
+        "empty": "Mascot sitting with tea, saying 'All done for today! Grab a nap.' + 'Add Habit' CTA.",
+        "error": "Mascot looking confused, 'Oops, dropped the habits!'"
+      },
+      "layout": "Header: Large Horizontal Streak Bar showing weekly progress. Mascot peeking over the edge reacting to progress. Body: Vertical list of thick, tactile habit cards (surfaceSecondary). Each card has a left icon in a brandTertiary square, bold title, and a massive rounded check button on the right. Tapping check drops confetti, plays a sound, and shakes the card."
+    },
+    {
+      "name": "Habit Detail",
+      "purpose": "Show progress and history for a single habit.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "N/A",
+        "error": "Error loading history."
+      },
+      "layout": "Header: Giant icon and title on a solid brandTertiary background. Below: A visual monthly heatmap (Duolingo style) with solid success-colored squares for done days and empty circles for missed days. Big stats like 'Longest Streak' in pill-shaped metric blocks. 'Edit Habit' secondary button at bottom."
+    },
+    {
+      "name": "Add Habit",
+      "purpose": "Form to create a new custom habit.",
+      "states": {
+        "loading": "Spinner on save button.",
+        "empty": "N/A",
+        "error": "Red banner warning if required fields missed."
+      },
+      "layout": "Single column form, labels above inputs. Chunky text fields, rounded icon selector chips. Frequency/days toggled via pill segmented controls. Sticky primary 'Create Habit' button floating at the bottom above the keyboard (safe area padded)."
+    },
+    {
+      "name": "Program Packs",
+      "purpose": "Browse and join pre-built challenge templates (e.g., Weight Loss, Digital Detox).",
+      "states": {
+        "loading": "Skeleton grids.",
+        "empty": "No new packs available.",
+        "error": "Retry button."
+      },
+      "layout": "2-column grid layout for challenge cards. Each card uses a tinted background (brandTertiary or surfaceTertiary) with a large 3D illustrative icon/image on top, bold title, and XP reward badge. Tapping a card opens a Bottom Sheet (Gorhom) detailing the pack's daily tasks with a sticky 'Join Challenge' button."
+    },
+    {
+      "name": "Alarm List",
+      "purpose": "Manage wake-up times and assigned mini-challenges.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "Mascot sleeping in a bed. Text: 'No alarms set!'",
+        "error": "Unable to fetch alarms."
+      },
+      "layout": "List of chunky cards. Each shows time (display font), active days, and a fun badge indicating the dismissal challenge (e.g., 'Math', 'Shake'). Right-aligned oversized toggle switch. Floating action button (FAB) in the corner to add new alarm."
+    },
+    {
+      "name": "Alarm Ringing",
+      "purpose": "Force the user to wake up by completing a mini-challenge.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Full screen modal (surfaceSecondary), no safe area boundaries (color bleed to edges). Pulsing UI. Top: Current time in massive display text. Center: Challenge interaction area (e.g., big math equation input, or 'Shake phone 20 times' progress ring). No 'Snooze' button (or a tiny one that penalizes XP). Successful completion triggers a massive sticker reward popup."
+    },
+    {
+      "name": "Milestones & Motivation",
+      "purpose": "Track overall XP, levels, and motivation meter.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "A dominant 'Motivation Meter' circular progress ring at the top showing XP to next level. Below, a stacked list of user-created milestones (e.g., '1000 points = Buy new sneakers'). A tactile 'Redeem' button next to completed milestones."
+    },
+    {
+      "name": "Trophy Shelf",
+      "purpose": "Sticker book showing unlocked badges and rewards.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "Faded outlines of stickers waiting to be unlocked.",
+        "error": "N/A"
+      },
+      "layout": "A visual 'shelf' or sticker book grid. Unlocked stickers are vibrant, colorful images. Locked stickers are dark silhouettes on surfaceTertiary backgrounds. Tapping a sticker opens a playful modal describing how it was earned."
+    },
+    {
+      "name": "Profile/Progress",
+      "purpose": "User stats, nickname, and weekly chart.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Header: User avatar/mascot with nickname and total streak count. Section: Weekly chart using playful rounded bars (highest bar colored in brandPrimary). Bottom: Settings list (tactile rows with chevron right) for preferences and sound toggles."
+    }
+  ],
+  "images": {
+    "mascot_default": {
+      "url": "https://images.unsplash.com/photo-1639628735078-ed2f038a193e",
+      "alt": "Orange playful 3D cartoon character mascot"
+    },
+    "mascot_fitness": {
+      "url": "https://images.unsplash.com/photo-1743307478241-4b240c7f4e17",
+      "alt": "Cute orange 3D character lifting weights"
+    },
+    "sticker_collage_hero": {
+      "url": "https://images.unsplash.com/photo-1753430708971-892048584cf3",
+      "alt": "Collage of colorful stickers"
+    },
+    "celebration_abstract": {
+      "url": "https://images.unsplash.com/photo-1634696684126-462b1a767e22",
+      "alt": "Colorful abstract object flying through the air for rewards"
+    }
+  },
+  "haptics": {
+    "habit_check": "success",
+    "tab_press": "selection",
+    "button_press": "medium",
+    "alarm_challenge_complete": "success",
+    "milestone_redeem": "heavy"
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the Tactile / Playful LIGHT personality. The UI should feel touchable, chunky, and inviting. Use oversized buttons, pill shapes, and thick cards.",
+    "BANNED: Pure blues, indigos, purples, violets. Stick strictly to the warm, bright palette (Orange, Yellow, Mint, Off-white, Peach).",
+    "Implement the Duolingo-style Streak Bar prominently on the Home screen - horizontal, chunky, and filling up visually.",
+    "On the Home Screen habit list, tapping a habit's check button MUST trigger a lively animation (card shake/bounce) and haptic feedback. Do not just silently check a box.",
+    "Use Phosphor filled icons globally.",
+    "For the alarm challenge screen, remove standard soft UI and use an aggressive full-bleed layout. Dismissal requires interaction (like a math input or tapping a moving target), not a simple toggle.",
+    "Apply gradient scrims (transparent to surfaceInverse) whenever placing text over images, like in the Onboarding screens or Program Pack cards.",
+    "Ensure 'Save' or 'Create Habit' buttons are stickied to the bottom of the screen (above the keyboard) on scrolling forms.",
+    "Use Gorhom Bottom Sheet for joining program packs."
+  ]
+}
