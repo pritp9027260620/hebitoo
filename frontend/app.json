@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Habitoo",
-    "slug": "frontend",
+    "slug": "habitoo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -15,6 +15,7 @@
       }
     },
     "android": {
+      "package": "com.habitoo.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#FFF7EF"
@@ -41,6 +42,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "58edad38-3ebd-4392-a742-a634dd1babbc"
+      }
     }
   }
 }

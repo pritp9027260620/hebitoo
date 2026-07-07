@@ -1,0 +1,33 @@
+{
+  "cli": {
+    "version": ">= 16.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal",
+      "env": {
+        "EAS_BUILD": "1",
+        "EXPO_PUBLIC_BACKEND_URL": "https://habitoo.in"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EAS_BUILD": "1",
+        "EXPO_PUBLIC_BACKEND_URL": "https://habitoo.in"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
