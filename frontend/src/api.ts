@@ -67,4 +67,8 @@ export const api = {
 
   // push
   registerPush: (body: any) => request(`/register-push`, { method: "POST", body: JSON.stringify(body) }),
+
+  // waitlist
+  joinWaitlist: (email: string) =>
+    request(`/waitlist`, { method: "POST", body: JSON.stringify({ email }) }),
 };

@@ -184,6 +184,16 @@ class RegisterPushBody(BaseModel):
     device_token: str
 
 
+class WaitlistEntry(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    email: str
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class WaitlistCreate(BaseModel):
+    email: str
+
+
 # ==============================================================
 # Static content: motivational lines + program packs
 # ==============================================================
@@ -745,6 +755,28 @@ async def ai_motivate(body: AILineBody):
     if not line:
         line = random.choice(MOTIVATIONAL_LINES)
     return {"line": line}
+
+
+# ==============================================================
+# Waitlist (landing page email capture)
+# ==============================================================
+@api_router.post("/waitlist")
+async def join_waitlist(body: WaitlistCreate):
+    email = body.email.strip().lower()
+    if "@" not in email or "." not in email or len(email) < 5:
+        raise HTTPException(400, "Please enter a valid email")
+    existing = await db.waitlist.find_one({"email": email}, {"_id": 0})
+    if existing:
+        return {"status": "already_on_list", "message": "You're already on the list! 🎉"}
+    entry = WaitlistEntry(email=email)
+    await db.waitlist.insert_one(entry.model_dump())
+    return {"status": "joined", "message": "You're in! Habitoo will ping you at launch. 🚀"}
+
+
+@api_router.get("/waitlist/count")
+async def waitlist_count():
+    n = await db.waitlist.count_documents({})
+    return {"count": n}
 
 
 # ==============================================================
